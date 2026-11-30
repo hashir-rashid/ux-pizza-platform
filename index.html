@@ -1,5 +1,63 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SliceBot | Pizza counter</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><a class="brand" href="#counter"><span aria-hidden="true">◕</span> SliceBot</a><nav><button id="help">Help</button><a href="#receipt">Order <b id="count">0</b></a></nav></header>
-<main><div class="heading"><p>PIZZA COUNTER</p><h1>Let’s make your pizza<span>.</span></h1></div><div class="grid"><section id="counter" aria-label="Ordering conversation"><div class="hero"><div class="dots"></div><svg class="mascot" viewBox="0 0 210 145" aria-label="Smiling pizza slice" role="img"><g stroke="#35251e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 72Q35 80 30 60M148 73Q175 67 176 45M95 110l-9 21-12-1m39-20 9 19 12-4" fill="none"/><path d="M44 39Q96 7 162 37L112 119q-6 10-13 1Z" fill="#ffcb53"/><path d="M42 43q-11-8-3-16Q101-6 166 24q13 7 4 18-4 5-13 1Q100 20 49 45Z" fill="#e8974b"/><g fill="#d85536" stroke-width="2"><circle cx="77" cy="52" r="9"/><circle cx="136" cy="55" r="8"/><circle cx="105" cy="99" r="6"/></g><path d="M88 66v4m27-7v4m-21 8q9 13 17-2" fill="none"/></g></svg><strong>SliceBot</strong><small id="status">● Ready to order</small></div><ol id="progress" aria-label="Order progress"><li>Order type</li><li>Build</li><li>Review</li><li>Confirm</li></ol><div class="interaction"><div id="chat" role="log" aria-label="Order messages"></div><div id="choices"></div><form><button type="button" id="mic" aria-label="Use microphone">🎙</button><input id="message" aria-label="Message SliceBot" placeholder="Type your order…" autocomplete="off"><button class="send" aria-label="Send message">↑</button></form></div></section><aside id="receipt" tabindex="-1"><div class="receiptHead"><p>ORDER TICKET</p><h2>Your order</h2></div><figure id="board"><div id="pie" aria-hidden="true"></div><figcaption id="caption"></figcaption></figure><div id="summary" aria-live="polite"></div></aside></div></main>
-<dialog><h2>Ordering with SliceBot</h2><p>Choose a reply or type “large thin crust with pepperoni.” You can remove a topping, edit a pizza on the ticket, or add another pizza.</p><p>The microphone fills the message box in supported browsers. Review the text and press send. Use fictional delivery details for this demo.</p><button id="close">Got it</button></dialog></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>SliceBot | Pizza studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pizza.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#counter">Skip to order builder</a>
+  <header class="masthead">
+    <div class="nav-inner"><a class="brand" href="#top" aria-label="SliceBot home"><span class="brand-mark" aria-hidden="true">◒</span>SliceBot<span class="brand-dot">.</span></a>
+    <nav aria-label="Counter tools"><button id="theme" aria-pressed="false">Dark mode</button><button id="help">Help</button><a class="ticket-link" href="#receipt">Ticket <b id="count">0</b></a></nav></div>
+  </header>
+  <main id="top">
+    <div class="title-row"><div><h1>Pizza studio<span>.</span></h1><p>Pick a house recipe or build your own with SliceBot.</p></div>
+      <button id="open-box" class="box-button"><span aria-hidden="true">♡</span> Recipe box <b id="box-count">0</b></button>
+    </div>
+    <section class="menu" aria-label="House recipes"><div id="house-cards"></div></section>
+    <div class="workspace">
+      <section id="counter" class="panel" aria-labelledby="assistant-heading" tabindex="-1">
+        <div class="assistant-head"><div class="avatar"><svg class="mascot" viewBox="0 0 210 145" aria-label="Smiling pizza slice" role="img"><g stroke="#35251e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M60 72Q35 80 30 60M148 73Q175 67 176 45M95 110l-9 21-12-1m39-20 9 19 12-4" fill="none"/><path d="M44 39Q96 7 162 37L112 119q-6 10-13 1Z" fill="#ffcb53"/><path d="M42 43q-11-8-3-16Q101-6 166 24q13 7 4 18-4 5-13 1Q100 20 49 45Z" fill="#e8974b"/><g fill="#d85536" stroke-width="2"><circle cx="77" cy="52" r="9"/><circle cx="136" cy="55" r="8"/><circle cx="105" cy="99" r="6"/></g><path d="M88 66v4m27-7v4m-21 8q9 13 17-2" fill="none"/></g></svg></div>
+          <div><h2 id="assistant-heading">SliceBot</h2><span id="status" class="status">At the counter</span></div>
+          <button type="button" id="voice" aria-pressed="false">Spoken replies off</button>
+        </div>
+        <ol id="progress" aria-label="Order progress"><li>Order type</li><li>Build</li><li>Review</li><li>Confirm</li></ol>
+        <div class="conversation">
+          <div id="chat" role="log" aria-label="Order messages"></div>
+          <div id="mobile-build" hidden><div id="mobile-pie" aria-hidden="true"></div><div><strong id="mobile-description"></strong><a href="#receipt" id="mobile-ticket">View ticket</a></div></div>
+          <div id="side-picker" class="segments" role="group" aria-label="Topping placement" hidden></div>
+          <div id="choices" aria-label="Suggested replies"></div>
+          <form id="composer"><button type="button" id="mic" aria-label="Start dictation" aria-pressed="false">Mic</button><input id="message" aria-label="Message SliceBot" placeholder="Message SliceBot…" autocomplete="off" maxlength="600"><button class="send" aria-label="Send message">↑</button></form>
+          <small id="audio-note" role="status"></small>
+        </div>
+      </section>
+      <aside id="receipt" class="panel" tabindex="-1" aria-labelledby="ticket-heading">
+        <div class="receipt-head"><h2 id="ticket-heading">Order ticket</h2><span id="ticket-mode">Demo</span></div>
+        <figure id="board"><div id="preview"></div><figcaption id="caption"></figcaption></figure>
+        <div id="summary"></div>
+        <div id="splitter" hidden><div class="split-head"><label for="guests">Split the bill</label><select id="guests" aria-label="Number of people"></select></div><p id="shares" aria-live="polite"></p></div>
+        <button id="print" hidden>Print receipt</button>
+      </aside>
+    </div>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">At the counter</h2><p>Pick a recipe, tap a reply, or describe your pizza. Try “large thin crust with mushrooms.”</p>
+    <p>Choose Left or Right before tapping a topping to customize a half. Whole toppings cost $1.50 and half toppings cost $0.75.</p>
+    <p>Turn on spoken replies to hear the assistant. Mic fills your message box in supported browsers. Review the text before sending.</p>
+    <p>This is a demo. Use fictional delivery details. Payments and preparation times are simulated.</p>
+    <button data-close class="primary">Got it</button>
+  </dialog>
+  <dialog id="box-dialog" aria-labelledby="box-title"><h2 id="box-title">Recipe box</h2><div id="box-list"></div><button data-close>Close</button></dialog>
+  <dialog id="save-dialog" aria-labelledby="save-title"><h2 id="save-title">Save this recipe</h2><form id="save-form">
+    <label for="recipe-name">Recipe name</label><input id="recipe-name" required maxlength="40" autocomplete="off">
+    <div class="dialog-actions"><button type="button" data-close>Cancel</button><button class="primary">Save recipe</button></div>
+  </form></dialog>
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title"><div id="recipe-detail"></div><div class="dialog-actions"><button data-close>Close</button><button id="use-recipe" class="primary">Use recipe</button></div></dialog>
+  <p id="notice" role="status"></p>
+</body></html>
