@@ -1,0 +1,113 @@
+================================================================================
+SOFE 4850 - USER EXPERIENCE DESIGN (GROUP 7)
+USER JOURNEY MAP: CONVERSATIONAL PIZZA ORDERING WEBSITE
+================================================================================
+
+PERSONA: Alex (24, Busy University Student / Young Professional)
+GOAL: Order a customized pizza quickly and accurately without navigating 
+      complex multi-page menus or dealing with tiny mobile/web checkboxes.
+CONTEXT: Evening at home; wants a convenient, hands-free (voice) or quick-chat 
+         (text) ordering experience.
+
+--------------------------------------------------------------------------------
+STAGE 1: ENTRY & ONBOARDING
+--------------------------------------------------------------------------------
+- User Actions:
+  * Navigates to the pizza ordering website.
+  * Sees the friendly pizza-themed avatar and a welcoming prompt.
+  * Chooses preferred interaction mode (clicks microphone for voice or types in chat).
+- Touchpoints:
+  * Landing Page, Avatar Viewport, Chat/Voice Input Bar.
+- User Thoughts & Emotions:
+  * "Oh, this is different—I don't have to hunt through a massive menu."
+  * Emotion: Curious, relieved, welcomed.
+- Pain Points / Opportunities:
+  * Pain Point: Unsure if the microphone is active or what commands are allowed.
+  * Opportunity: Clear visual state indicators (Idle, Listening, Thinking, Speaking) 
+    and quick-reply suggestion chips.
+
+--------------------------------------------------------------------------------
+STAGE 2: ORDER TYPE & FULFILLMENT SETUP
+--------------------------------------------------------------------------------
+- User Actions:
+  * Responds to the avatar's greeting ("Hi! Welcome! Would you like to order a 
+    pizza for pickup or delivery?").
+  * Selects "Delivery" and provides their street address when prompted.
+- Touchpoints:
+  * Avatar Dialogue, Live Order Summary Sidebar (updates in real time).
+- User Thoughts & Emotions:
+  * "That was fast. It understood my address right away."
+  * Emotion: Confident, engaged.
+- Pain Points / Opportunities:
+  * Pain Point: Voice recognition mishearing street names or apartment numbers.
+  * Opportunity: Display transcribed text immediately with an easy "Edit" button 
+    or allow voice correction ("No, I meant 120 Simcoe Street").
+
+--------------------------------------------------------------------------------
+STAGE 3: PIZZA CUSTOMIZATION (CORE TASK)
+--------------------------------------------------------------------------------
+- User Actions:
+  * Specifies pizza size (Large), crust (Thin Crust), and toppings (Pepperoni, 
+    Mushrooms, Extra Cheese) in natural language, or answers step-by-step prompts.
+  * Asks a clarifying question (e.g., "Do you have gluten-free crust?").
+  * Changes mind mid-way ("Actually, remove mushrooms and add green peppers").
+- Touchpoints:
+  * Conversational Thread, Avatar Visual Cues, Dynamic Pizza Summary Card.
+- User Thoughts & Emotions:
+  * "Being able to change toppings mid-sentence without starting over is great."
+  * Emotion: In control, satisfied.
+- Pain Points / Opportunities:
+  * Pain Point: Forgetting what toppings have already been added.
+  * Opportunity: Keep a persistent, visible "Current Order" panel next to the 
+    chat so the user doesn't rely solely on memory.
+
+--------------------------------------------------------------------------------
+STAGE 4: QUANTITY & UPSELL / ADD-ONS
+--------------------------------------------------------------------------------
+- User Actions:
+  * Confirms quantity (1 Large Pizza) and declines or accepts drinks/sides.
+  * Signals readiness to check out ("That's everything").
+- Touchpoints:
+  * Avatar Prompt, Quick-Action Buttons ("Add Another Pizza", "Proceed to Checkout").
+- User Thoughts & Emotions:
+  * "Almost done, didn't even have to click through three different pages."
+  * Emotion: Efficient, pleased.
+- Pain Points / Opportunities:
+  * Pain Point: Feeling trapped in an endless loop of upsell questions.
+  * Opportunity: Keep add-on prompts brief (1 question max) with a clear 
+    "Checkout Now" shortcut.
+
+--------------------------------------------------------------------------------
+STAGE 5: ORDER REVIEW & MODIFICATION
+--------------------------------------------------------------------------------
+- User Actions:
+  * Reviews the full order summary read/displayed by the avatar (items, address, 
+    subtotal, tax, total).
+  * Notices a mistake (e.g., wants 2 pizzas instead of 1) and corrects it via 
+    voice/text or by clicking the edit icon on the summary card.
+- Touchpoints:
+  * Order Confirmation Modal / Expanded Summary Card, Avatar Confirmation Prompt.
+- User Thoughts & Emotions:
+  * "Glad I could double-check the total and change the quantity easily."
+  * Emotion: Reassured, trusting.
+- Pain Points / Opportunities:
+  * Pain Point: Anxiety about accidental voice triggers placing an incomplete order.
+  * Opportunity: Require explicit confirmation ("Confirm Order" button or clear 
+    verbal "Yes, place my order") before finalizing.
+
+--------------------------------------------------------------------------------
+STAGE 6: PAYMENT & COMPLETION
+--------------------------------------------------------------------------------
+- User Actions:
+  * Selects payment method (e.g., Credit/Debit on delivery, or online card input).
+  * Receives order confirmation number and estimated delivery time.
+- Touchpoints:
+  * Secure Payment Input Field, Confirmation Screen, Avatar Farewell State.
+- User Thoughts & Emotions:
+  * "Done in under two minutes! Definitely using this again."
+  * Emotion: Happy, accomplished.
+- Pain Points / Opportunities:
+  * Pain Point: Speaking sensitive credit card numbers out loud via voice.
+  * Opportunity: Automatically switch to secure manual/masked input for payment 
+    details while keeping the avatar helpful for general guidance.
+================================================================================

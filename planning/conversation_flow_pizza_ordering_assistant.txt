@@ -1,0 +1,118 @@
+================================================================================
+SOFE 4850 - USER EXPERIENCE DESIGN (GROUP 7)
+CONVERSATION FLOW: PIZZA-THEMED VIRTUAL ASSISTANT
+================================================================================
+
+LEGEND:
+[AVATAR]  = System/Avatar spoken & text output + Visual State
+[USER]    = Expected user intent (Voice or Text)
+[SYSTEM]  = Backend/UI state update
+[BRANCH]  = Conditional logic / Error handling
+
+--------------------------------------------------------------------------------
+1. GREETING & ORDER TYPE
+--------------------------------------------------------------------------------
+[AVATAR - Speaking/Smiling]: 
+"Hi! Welcome! Would you like to order a pizza for pickup or delivery?"
+[UI]: Displays quick-reply chips: [Pickup] [Delivery]
+
+  --> [USER]: "Delivery" (or clicks [Delivery])
+      [SYSTEM]: Set order_type = Delivery.
+      [AVATAR - Listening -> Speaking]: 
+      "Great! What is the delivery address?"
+      --> [USER]: "2000 Simcoe Street North, Oshawa."
+          [SYSTEM]: Validate address -> Update Order Summary Panel.
+          [AVATAR]: "Got it, delivering to 2000 Simcoe Street North. Let's build 
+          your pizza! What size would you like—Small, Medium, Large, or Extra Large?"
+
+  --> [USER]: "Pickup" (or clicks [Pickup])
+      [SYSTEM]: Set order_type = Pickup.
+      [AVATAR]: "Awesome, pickup it is! What size pizza would you like today—
+      Small, Medium, Large, or Extra Large?"
+
+  --> [BRANCH - Unclear Input]:
+      [AVATAR - Confused/Tilted Head]: 
+      "Sorry, I didn't quite catch that. Are we doing pickup or delivery today?"
+
+--------------------------------------------------------------------------------
+2. PIZZA CUSTOMIZATION (MULTI-TURN OR ONE-SHOT)
+--------------------------------------------------------------------------------
+*Note: The assistant supports step-by-step guidance OR natural multi-attribute 
+phrases (e.g., "A large thin crust pepperoni pizza").*
+
+[STEP 2A: SIZE]
+[USER]: "Large."
+[SYSTEM]: Set size = Large -> Update Order Summary Panel.
+[AVATAR]: "One Large pizza. What kind of crust would you prefer? We have 
+Regular, Thin, Thick, and Gluten-Free."
+
+[STEP 2B: CRUST]
+[USER]: "Thin crust."
+[SYSTEM]: Set crust = Thin -> Update Order Summary Panel.
+[AVATAR]: "Thin crust—good choice! What toppings would you like to add?"
+
+[STEP 2C: TOPPINGS]
+[USER]: "Pepperoni, mushrooms, and extra cheese."
+[SYSTEM]: Add toppings [Pepperoni, Mushrooms, Extra Cheese] -> Update Price.
+[AVATAR]: "I've added pepperoni, mushrooms, and extra cheese to your Large 
+thin-crust pizza. Would you like any other toppings, or are you good with those?"
+
+  --> [USER]: "Actually, take off the mushrooms and add green peppers." (Modification)
+      [SYSTEM]: Remove [Mushrooms], Add [Green Peppers] -> Update Summary Panel.
+      [AVATAR]: "No problem! I removed mushrooms and added green peppers. Anything else?"
+
+  --> [USER]: "How much does extra cheese cost?" (FAQ / Context Switch)
+      [AVATAR]: "Extra cheese is $1.50 on a Large pizza. Would you like to keep it 
+      and add anything else?"
+      --> [USER]: "Keep it, that's all for toppings."
+
+--------------------------------------------------------------------------------
+3. QUANTITY & ADDITIONAL ITEMS
+--------------------------------------------------------------------------------
+[AVATAR]: "How many of this pizza would you like?"
+[USER]: "Just one."
+[SYSTEM]: Set quantity = 1.
+[AVATAR]: "Got it, 1 Large pizza. Would you like to order another pizza, or 
+are you ready to review your order?"
+
+  --> [USER]: "Add another pizza."
+      [SYSTEM]: Save Pizza #1 to cart -> Reset builder for Pizza #2 -> Loop to Step 2A.
+
+  --> [USER]: "Ready to review."
+      [SYSTEM]: Proceed to Step 4.
+
+--------------------------------------------------------------------------------
+4. ORDER SUMMARY & REVIEW
+--------------------------------------------------------------------------------
+[SYSTEM]: Highlight Order Summary Panel / Open Review View.
+[AVATAR - Helpful/Attentive]: 
+"Here is your order summary: One Large thin-crust pizza with pepperoni, green 
+peppers, and extra cheese, for delivery to 2000 Simcoe Street North. Your total 
+with tax is $21.45. Does everything look right, or would you like to change anything?"
+
+  --> [USER]: "Change the size to Extra Large." (Mid-Review Edit)
+      [SYSTEM]: Update Pizza #1 size = Extra Large -> Recalculate total ($24.85).
+      [AVATAR]: "Updated to an Extra Large! Your new total is $24.85. Ready to 
+      choose your payment method?"
+
+  --> [USER]: "Everything looks good."
+      [SYSTEM]: Proceed to Step 5.
+
+--------------------------------------------------------------------------------
+5. PAYMENT & FINAL CONFIRMATION
+--------------------------------------------------------------------------------
+[AVATAR]: "How would you like to pay? You can pay online by Credit/Debit card, 
+or pay with Cash/Card at the door."
+[UI]: Displays secure payment selection buttons (switches to manual input if 
+online card is selected for privacy/security).
+
+  --> [USER]: "Pay at the door with card." (or completes online card form)
+      [SYSTEM]: Set payment_method = Card at Door.
+      [AVATAR]: "Perfect! Should I go ahead and place your order now?"
+
+  --> [USER]: "Yes, place my order."
+      [SYSTEM]: Submit order -> Generate Order #4082.
+      [AVATAR - Celebrating/Happy]: 
+      "Your order #4082 is confirmed! It will arrive at 2000 Simcoe Street North 
+      in about 30 to 40 minutes. Thanks for ordering with us!"
+================================================================================
